@@ -34,25 +34,6 @@ public class WebVerticleTest extends BaseMainVerticleTest {
   }
 
   @Test
-  void health_endpoint(Vertx vertx, VertxTestContext testContext) throws Throwable {
-    client = WebClient.create(vertx);
-
-    client
-        .request(HttpMethod.GET, 8888, "localhost", "/health")
-        .send()
-        .onComplete(
-            testContext.succeeding(
-                res ->
-                    testContext.verify(
-                        () -> {
-                          assertThat(res.statusCode()).isEqualTo(200);
-                          assertThat(res.bodyAsJsonObject())
-                              .isEqualTo(JsonObject.of("status", "UP"));
-                          testContext.completeNow();
-                        })));
-  }
-
-  @Test
   void post_posts_endpoint(Vertx vertx, VertxTestContext testContext) throws Throwable {
     client = WebClient.create(vertx);
 

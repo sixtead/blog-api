@@ -1,4 +1,4 @@
-package org.sixtead.blog_api.config;
+package org.sixtead.blog_api.app.config;
 
 import io.vertx.core.json.JsonObject;
 import java.math.BigInteger;

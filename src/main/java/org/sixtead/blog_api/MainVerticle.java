@@ -7,10 +7,10 @@ import io.vertx.core.DeploymentOptions;
 import io.vertx.core.Future;
 import io.vertx.core.VerticleBase;
 import io.vertx.core.json.JsonObject;
-import org.sixtead.blog_api.config.ConfigurationValidator;
+import org.sixtead.blog_api.app.config.ConfigurationValidator;
+import org.sixtead.blog_api.app.rest.WebVerticle;
 import org.sixtead.blog_api.layers.domain.PostServiceVerticle;
 import org.sixtead.blog_api.layers.persistence.PostsDaoVerticle;
-import org.sixtead.blog_api.layers.web.WebVerticle;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
