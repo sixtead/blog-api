@@ -12,9 +12,9 @@ import io.vertx.json.schema.JsonSchemaOptions;
 import io.vertx.json.schema.SchemaRepository;
 import io.vertx.serviceproxy.ServiceProxyBuilder;
 import org.sixtead.blog_api.domains.health.HealthRouterFactory;
-import org.sixtead.blog_api.layers.domain.models.CreatePostPayload;
-import org.sixtead.blog_api.layers.domain.services.PostsService;
-import org.sixtead.blog_api.layers.web.handlers.PostPostsHandler;
+import org.sixtead.blog_api.domains.post.CreatePostHandler;
+import org.sixtead.blog_api.domains.post.PostsService;
+import org.sixtead.blog_api.domains.post.models.CreatePostPayload;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -47,7 +47,7 @@ public class WebVerticle extends VerticleBase {
             ValidationHandlerBuilder.create(schemaRepository)
                 .body(Bodies.json(CreatePostPayload.jsonSchema()))
                 .build())
-        .handler(new PostPostsHandler(postsService));
+        .handler(new CreatePostHandler(postsService));
 
     return httpServer
         .requestHandler(router)

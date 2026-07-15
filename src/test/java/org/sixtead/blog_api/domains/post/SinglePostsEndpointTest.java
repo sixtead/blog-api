@@ -1,4 +1,4 @@
-package org.sixtead.blog_api.layers.web;
+package org.sixtead.blog_api.domains.post;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -18,7 +18,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.NullSource;
 import org.sixtead.blog_api.BaseMainVerticleTest;
 
-public class WebVerticleTest extends BaseMainVerticleTest {
+public class SinglePostsEndpointTest extends BaseMainVerticleTest {
 
   static JsonObject VALID_POST =
       new JsonObject().put("title", "My article").put("content", "My content");
@@ -34,7 +34,7 @@ public class WebVerticleTest extends BaseMainVerticleTest {
   }
 
   @Test
-  void post_posts_endpoint(Vertx vertx, VertxTestContext testContext) throws Throwable {
+  void create_post(Vertx vertx, VertxTestContext testContext) throws Throwable {
     client = WebClient.create(vertx);
 
     client
@@ -68,8 +68,8 @@ public class WebVerticleTest extends BaseMainVerticleTest {
   @ParameterizedTest
   @NullSource
   @MethodSource("invalidJsons")
-  void post_posts_endpoint_with_invalid_json(
-      JsonObject argument, Vertx vertx, VertxTestContext testContext) throws Throwable {
+  void create_post_with_invalid_json(JsonObject argument, Vertx vertx, VertxTestContext testContext)
+      throws Throwable {
     client = WebClient.create(vertx);
 
     client

@@ -1,10 +1,10 @@
-package org.sixtead.blog_api.layers.persistence.daos;
+package org.sixtead.blog_api.domains.post;
 
 import io.vertx.core.Future;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
-import org.sixtead.blog_api.layers.domain.models.Post;
+import org.sixtead.blog_api.domains.post.models.Post;
 
 public class PostsDaoImpl implements PostsDao {
   private final Map<UUID, Post> posts;

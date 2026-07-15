@@ -1,12 +1,11 @@
-package org.sixtead.blog_api.layers.domain.services;
+package org.sixtead.blog_api.domains.post;
 
 import io.vertx.core.Future;
 import io.vertx.core.Vertx;
 import io.vertx.serviceproxy.ServiceProxyBuilder;
 import java.util.UUID;
-import org.sixtead.blog_api.layers.domain.models.CreatePostPayload;
-import org.sixtead.blog_api.layers.domain.models.Post;
-import org.sixtead.blog_api.layers.persistence.daos.PostsDao;
+import org.sixtead.blog_api.domains.post.models.CreatePostPayload;
+import org.sixtead.blog_api.domains.post.models.Post;
 
 public class PostsServiceImpl implements PostsService {
   private final PostsDao dao;

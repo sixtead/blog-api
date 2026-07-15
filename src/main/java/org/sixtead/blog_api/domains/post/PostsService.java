@@ -1,10 +1,10 @@
-package org.sixtead.blog_api.layers.domain.services;
+package org.sixtead.blog_api.domains.post;
 
 import io.vertx.codegen.annotations.ProxyGen;
 import io.vertx.core.Future;
 import io.vertx.core.Vertx;
-import org.sixtead.blog_api.layers.domain.models.CreatePostPayload;
-import org.sixtead.blog_api.layers.domain.models.Post;
+import org.sixtead.blog_api.domains.post.models.CreatePostPayload;
+import org.sixtead.blog_api.domains.post.models.Post;
 
 @ProxyGen
 public interface PostsService {

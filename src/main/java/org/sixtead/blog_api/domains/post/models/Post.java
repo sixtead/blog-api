@@ -1,4 +1,4 @@
-package org.sixtead.blog_api.layers.domain.models;
+package org.sixtead.blog_api.domains.post.models;
 
 import io.vertx.codegen.annotations.DataObject;
 import io.vertx.core.json.JsonObject;
