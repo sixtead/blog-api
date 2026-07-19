@@ -13,6 +13,7 @@ import io.vertx.json.schema.JsonSchemaOptions;
 import io.vertx.json.schema.SchemaRepository;
 import io.vertx.serviceproxy.ServiceProxyBuilder;
 import org.sixtead.blog_api.domains.post.CreatePostHandler;
+import org.sixtead.blog_api.domains.post.GetAllPostsHandler;
 import org.sixtead.blog_api.domains.post.GetPostHandler;
 import org.sixtead.blog_api.domains.post.PostsService;
 import org.sixtead.blog_api.domains.post.models.CreatePostPayload;
@@ -49,6 +50,8 @@ public class WebVerticle extends VerticleBase {
                 .body(Bodies.json(CreatePostPayload.jsonSchema()))
                 .build())
         .handler(new CreatePostHandler(postsService));
+
+    router.get("/posts").handler(new GetAllPostsHandler(postsService));
 
     router.get("/posts/:" + GetPostHandler.ID).handler(new GetPostHandler(postsService));
 

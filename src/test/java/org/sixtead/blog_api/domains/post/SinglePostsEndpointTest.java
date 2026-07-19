@@ -111,16 +111,17 @@ public class SinglePostsEndpointTest extends BaseMainVerticleTest {
             })
         .onComplete(
             testContext.succeeding(
-                composite -> {
-                  var post = (JsonObject) composite.resultAt(0);
-                  var response = (HttpResponse<Buffer>) composite.resultAt(1);
+                composite ->
+                    testContext.verify(
+                        () -> {
+                          var post = (JsonObject) composite.resultAt(0);
+                          var response = (HttpResponse<Buffer>) composite.resultAt(1);
 
-                  assertThat(response.statusCode()).isEqualTo(200);
-                  assertThat(response.bodyAsJsonObject()).isEqualTo(post);
+                          assertThat(response.statusCode()).isEqualTo(200);
+                          assertThat(response.bodyAsJsonObject()).isEqualTo(post);
 
-                  testContext.completeNow();
-                }));
-    ;
+                          testContext.completeNow();
+                        })));
   }
 
   @Test
@@ -132,10 +133,12 @@ public class SinglePostsEndpointTest extends BaseMainVerticleTest {
         .send()
         .onComplete(
             testContext.succeeding(
-                response -> {
-                  assertThat(response.statusCode()).isEqualTo(404);
-                  testContext.completeNow();
-                }));
+                response ->
+                    testContext.verify(
+                        () -> {
+                          assertThat(response.statusCode()).isEqualTo(404);
+                          testContext.completeNow();
+                        })));
   }
 
   @Test
@@ -147,9 +150,11 @@ public class SinglePostsEndpointTest extends BaseMainVerticleTest {
         .send()
         .onComplete(
             testContext.succeeding(
-                response -> {
-                  assertThat(response.statusCode()).isEqualTo(404);
-                  testContext.completeNow();
-                }));
+                response ->
+                    testContext.verify(
+                        () -> {
+                          assertThat(response.statusCode()).isEqualTo(404);
+                          testContext.completeNow();
+                        })));
   }
 }
