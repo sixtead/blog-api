@@ -6,6 +6,7 @@ import io.vertx.serviceproxy.ServiceProxyBuilder;
 import java.util.UUID;
 import org.sixtead.blog_api.domains.post.models.CreatePostPayload;
 import org.sixtead.blog_api.domains.post.models.Post;
+import org.sixtead.blog_api.domains.post.models.PostId;
 
 public class PostsServiceImpl implements PostsService {
   private final PostsDao dao;
@@ -19,5 +20,10 @@ public class PostsServiceImpl implements PostsService {
     var post = new Post(UUID.randomUUID(), payload.getTitle(), payload.getContent());
 
     return dao.createPost(post);
+  }
+
+  @Override
+  public Future<Post> getPost(PostId postId) {
+    return dao.getPost(postId);
   }
 }

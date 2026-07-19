@@ -5,6 +5,7 @@ import io.vertx.core.Future;
 import io.vertx.core.Vertx;
 import org.sixtead.blog_api.domains.post.models.CreatePostPayload;
 import org.sixtead.blog_api.domains.post.models.Post;
+import org.sixtead.blog_api.domains.post.models.PostId;
 
 @ProxyGen
 public interface PostsService {
@@ -19,4 +20,6 @@ public interface PostsService {
   }
 
   Future<Post> createPost(CreatePostPayload payload);
+
+  Future<Post> getPost(PostId postId);
 }

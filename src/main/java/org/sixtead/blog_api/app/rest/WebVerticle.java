@@ -2,6 +2,7 @@ package org.sixtead.blog_api.app.rest;
 
 import io.vertx.core.Future;
 import io.vertx.core.VerticleBase;
+import io.vertx.core.json.JsonObject;
 import io.vertx.ext.web.Router;
 import io.vertx.ext.web.handler.BodyHandler;
 import io.vertx.ext.web.handler.LoggerHandler;
@@ -11,8 +12,8 @@ import io.vertx.json.schema.Draft;
 import io.vertx.json.schema.JsonSchemaOptions;
 import io.vertx.json.schema.SchemaRepository;
 import io.vertx.serviceproxy.ServiceProxyBuilder;
-import org.sixtead.blog_api.domains.health.HealthRouterFactory;
 import org.sixtead.blog_api.domains.post.CreatePostHandler;
+import org.sixtead.blog_api.domains.post.GetPostHandler;
 import org.sixtead.blog_api.domains.post.PostsService;
 import org.sixtead.blog_api.domains.post.models.CreatePostPayload;
 import org.slf4j.Logger;
@@ -37,7 +38,7 @@ public class WebVerticle extends VerticleBase {
 
     router.route().handler(LoggerHandler.create());
 
-    router.route("/health/*").subRouter(HealthRouterFactory.router(vertx));
+    router.get("/health").respond(_ -> Future.succeededFuture(JsonObject.of("status", "UP")));
 
     router
         .post("/posts")
@@ -48,6 +49,8 @@ public class WebVerticle extends VerticleBase {
                 .body(Bodies.json(CreatePostPayload.jsonSchema()))
                 .build())
         .handler(new CreatePostHandler(postsService));
+
+    router.get("/posts/:" + GetPostHandler.ID).handler(new GetPostHandler(postsService));
 
     return httpServer
         .requestHandler(router)

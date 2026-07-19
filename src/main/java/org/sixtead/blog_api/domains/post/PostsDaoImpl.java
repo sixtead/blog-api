@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import org.sixtead.blog_api.domains.post.models.Post;
+import org.sixtead.blog_api.domains.post.models.PostId;
 
 public class PostsDaoImpl implements PostsDao {
   private final Map<UUID, Post> posts;
@@ -18,5 +19,10 @@ public class PostsDaoImpl implements PostsDao {
     posts.put(post.getId(), post);
 
     return Future.succeededFuture(post);
+  }
+
+  @Override
+  public Future<Post> getPost(PostId postId) {
+    return Future.succeededFuture(posts.get(postId.getId()));
   }
 }

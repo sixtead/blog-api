@@ -4,6 +4,7 @@ import io.vertx.codegen.annotations.ProxyGen;
 import io.vertx.core.Future;
 import io.vertx.core.Vertx;
 import org.sixtead.blog_api.domains.post.models.Post;
+import org.sixtead.blog_api.domains.post.models.PostId;
 
 @ProxyGen
 public interface PostsDao {
@@ -18,4 +19,6 @@ public interface PostsDao {
   }
 
   Future<Post> createPost(Post post);
+
+  Future<Post> getPost(PostId postId);
 }
