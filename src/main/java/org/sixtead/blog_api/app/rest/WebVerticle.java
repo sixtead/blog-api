@@ -53,7 +53,9 @@ public class WebVerticle extends VerticleBase {
 
     router.get("/posts").handler(new GetAllPostsHandler(postsService));
 
-    router.get("/posts/:" + GetPostHandler.ID).handler(new GetPostHandler(postsService));
+    router
+        .get(String.format("/posts/:%s", GetPostHandler.ID))
+        .handler(new GetPostHandler(postsService));
 
     return httpServer
         .requestHandler(router)
