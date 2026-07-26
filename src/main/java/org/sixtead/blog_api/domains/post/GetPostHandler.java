@@ -3,8 +3,6 @@ package org.sixtead.blog_api.domains.post;
 import io.vertx.core.Handler;
 import io.vertx.ext.web.RoutingContext;
 import java.util.UUID;
-import java.util.regex.Pattern;
-import org.sixtead.blog_api.common.Regex;
 import org.sixtead.blog_api.domains.post.models.PostId;
 
 public class GetPostHandler implements Handler<RoutingContext> {
@@ -19,7 +17,7 @@ public class GetPostHandler implements Handler<RoutingContext> {
   public void handle(RoutingContext event) {
     String id = event.pathParam(ID);
 
-    if (Pattern.compile(Regex.UUID).matcher(id).matches()) {
+    try {
       var postId = new PostId(UUID.fromString(id));
 
       postsService
@@ -33,7 +31,7 @@ public class GetPostHandler implements Handler<RoutingContext> {
                 }
               })
           .onFailure(event::fail);
-    } else {
+    } catch (IllegalArgumentException e) {
       event.response().setStatusCode(404).end();
     }
   }
