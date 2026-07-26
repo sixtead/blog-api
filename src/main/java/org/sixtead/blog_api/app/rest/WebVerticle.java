@@ -1,4 +1,4 @@
-package org.sixtead.blog_api.layers.web;
+package org.sixtead.blog_api.app.rest;
 
 import io.vertx.core.Future;
 import io.vertx.core.VerticleBase;
@@ -12,9 +12,11 @@ import io.vertx.json.schema.Draft;
 import io.vertx.json.schema.JsonSchemaOptions;
 import io.vertx.json.schema.SchemaRepository;
 import io.vertx.serviceproxy.ServiceProxyBuilder;
-import org.sixtead.blog_api.layers.domain.models.CreatePostPayload;
-import org.sixtead.blog_api.layers.domain.services.PostsService;
-import org.sixtead.blog_api.layers.web.handlers.PostPostsHandler;
+import org.sixtead.blog_api.domains.post.CreatePostHandler;
+import org.sixtead.blog_api.domains.post.GetAllPostsHandler;
+import org.sixtead.blog_api.domains.post.GetPostHandler;
+import org.sixtead.blog_api.domains.post.PostsService;
+import org.sixtead.blog_api.domains.post.models.CreatePostPayload;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -47,7 +49,13 @@ public class WebVerticle extends VerticleBase {
             ValidationHandlerBuilder.create(schemaRepository)
                 .body(Bodies.json(CreatePostPayload.jsonSchema()))
                 .build())
-        .handler(new PostPostsHandler(postsService));
+        .handler(new CreatePostHandler(postsService));
+
+    router.get("/posts").handler(new GetAllPostsHandler(postsService));
+
+    router
+        .get(String.format("/posts/:%s", GetPostHandler.ID))
+        .handler(new GetPostHandler(postsService));
 
     return httpServer
         .requestHandler(router)

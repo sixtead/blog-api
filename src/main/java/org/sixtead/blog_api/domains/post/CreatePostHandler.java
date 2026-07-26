@@ -1,17 +1,16 @@
-package org.sixtead.blog_api.layers.web.handlers;
+package org.sixtead.blog_api.domains.post;
 
 import io.vertx.core.Handler;
 import io.vertx.core.http.HttpHeaders;
 import io.vertx.ext.web.RoutingContext;
 import io.vertx.ext.web.validation.RequestParameters;
 import io.vertx.ext.web.validation.ValidationHandler;
-import org.sixtead.blog_api.layers.domain.models.CreatePostPayload;
-import org.sixtead.blog_api.layers.domain.services.PostsService;
+import org.sixtead.blog_api.domains.post.models.CreatePostPayload;
 
-public class PostPostsHandler implements Handler<RoutingContext> {
+public class CreatePostHandler implements Handler<RoutingContext> {
   private final PostsService postsService;
 
-  public PostPostsHandler(PostsService postsService) {
+  public CreatePostHandler(PostsService postsService) {
     this.postsService = postsService;
   }
 
