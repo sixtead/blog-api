@@ -9,7 +9,7 @@ import io.vertx.core.VerticleBase;
 import io.vertx.core.json.JsonObject;
 import org.sixtead.blog_api.app.config.ConfigurationValidator;
 import org.sixtead.blog_api.app.rest.WebVerticle;
-import org.sixtead.blog_api.domains.post.PostVerticle;
+import org.sixtead.blog_api.domains.post.PostsVerticle;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -36,7 +36,7 @@ public class MainVerticle extends VerticleBase {
               Future.all(
                       vertx.deployVerticle(
                           WebVerticle::new, new DeploymentOptions().setConfig(config.result())),
-                      vertx.deployVerticle(new PostVerticle()))
+                      vertx.deployVerticle(new PostsVerticle()))
                   .onSuccess(_ -> logger.info("Application started"))
                   .onFailure(err -> logger.error("Application failed to start", err));
             });

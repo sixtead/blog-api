@@ -4,7 +4,7 @@ import io.vertx.core.Future;
 import io.vertx.core.VerticleBase;
 import io.vertx.serviceproxy.ServiceBinder;
 
-public class PostVerticle extends VerticleBase {
+public class PostsVerticle extends VerticleBase {
   @Override
   public Future<?> start() throws Exception {
     return Future.all(
