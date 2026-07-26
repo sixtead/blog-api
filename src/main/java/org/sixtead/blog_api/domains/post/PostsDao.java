@@ -4,6 +4,7 @@ import io.vertx.codegen.annotations.ProxyGen;
 import io.vertx.core.Future;
 import io.vertx.core.Vertx;
 import java.util.List;
+import org.jspecify.annotations.Nullable;
 import org.sixtead.blog_api.domains.post.models.Post;
 import org.sixtead.blog_api.domains.post.models.PostId;
 
@@ -23,5 +24,5 @@ public interface PostsDao {
 
   Future<List<Post>> getAllPosts();
 
-  Future<Post> getPost(PostId postId);
+  Future<@Nullable Post> getPost(PostId postId);
 }
