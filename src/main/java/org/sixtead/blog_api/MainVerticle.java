@@ -5,9 +5,11 @@ import io.vertx.config.ConfigRetrieverOptions;
 import io.vertx.config.ConfigStoreOptions;
 import io.vertx.core.DeploymentOptions;
 import io.vertx.core.Future;
+import io.vertx.core.ThreadingModel;
 import io.vertx.core.VerticleBase;
 import io.vertx.core.json.JsonObject;
 import org.sixtead.blog_api.app.config.ConfigurationValidator;
+import org.sixtead.blog_api.app.database.FlywayVerticle;
 import org.sixtead.blog_api.app.rest.WebVerticle;
 import org.sixtead.blog_api.domains.post.PostsVerticle;
 import org.slf4j.Logger;
@@ -31,14 +33,21 @@ public class MainVerticle extends VerticleBase {
 
     return configRetriever
         .getConfig()
-        .onComplete(
-            config -> {
-              Future.all(
-                      vertx.deployVerticle(
-                          WebVerticle::new, new DeploymentOptions().setConfig(config.result())),
-                      vertx.deployVerticle(new PostsVerticle()))
-                  .onSuccess(_ -> logger.info("Application started"))
-                  .onFailure(err -> logger.error("Application failed to start", err));
-            });
+        .compose(
+            config ->
+                vertx
+                    .deployVerticle(
+                        FlywayVerticle::new,
+                        new DeploymentOptions()
+                            .setConfig(config)
+                            .setThreadingModel(ThreadingModel.WORKER))
+                    .compose(
+                        _ ->
+                            Future.all(
+                                vertx.deployVerticle(
+                                    WebVerticle::new, new DeploymentOptions().setConfig(config)),
+                                vertx.deployVerticle(new PostsVerticle()))))
+        .onSuccess(_ -> logger.info("Application started"))
+        .onFailure(err -> logger.error("Application failed to start", err));
   }
 }
