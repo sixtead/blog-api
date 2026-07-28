@@ -9,7 +9,6 @@ import io.vertx.core.http.HttpHeaders;
 import io.vertx.core.http.HttpMethod;
 import io.vertx.core.json.JsonObject;
 import io.vertx.ext.web.client.HttpResponse;
-import io.vertx.ext.web.client.WebClient;
 import io.vertx.junit5.VertxTestContext;
 import java.util.Random;
 import java.util.UUID;
@@ -41,8 +40,6 @@ public class SinglePostsEndpointTest extends BaseMainVerticleTest {
 
   @Test
   void create_post(Vertx vertx, VertxTestContext testContext) throws Throwable {
-    client = WebClient.create(vertx);
-
     client
         .request(HttpMethod.POST, 8888, "localhost", "/posts")
         .sendJsonObject(VALID_POST)
@@ -76,8 +73,6 @@ public class SinglePostsEndpointTest extends BaseMainVerticleTest {
   @MethodSource("invalidJsons")
   void create_post_with_invalid_json(JsonObject argument, Vertx vertx, VertxTestContext testContext)
       throws Throwable {
-    client = WebClient.create(vertx);
-
     client
         .request(HttpMethod.POST, 8888, "localhost", "/posts")
         .sendJsonObject(argument)
@@ -94,8 +89,6 @@ public class SinglePostsEndpointTest extends BaseMainVerticleTest {
 
   @Test
   void get_post_200(Vertx vertx, VertxTestContext testContext) throws Throwable {
-    client = WebClient.create(vertx);
-
     client
         .request(HttpMethod.POST, 8888, "localhost", "/posts")
         .sendJsonObject(VALID_POST)
@@ -126,8 +119,6 @@ public class SinglePostsEndpointTest extends BaseMainVerticleTest {
 
   @Test
   void get_post_404_not_uuid(Vertx vertx, VertxTestContext testContext) throws Throwable {
-    client = WebClient.create(vertx);
-
     client
         .request(HttpMethod.GET, 8888, "localhost", "/posts/" + new Random().nextInt())
         .send()
@@ -143,8 +134,6 @@ public class SinglePostsEndpointTest extends BaseMainVerticleTest {
 
   @Test
   void get_post_404_uuid(Vertx vertx, VertxTestContext testContext) throws Throwable {
-    client = WebClient.create(vertx);
-
     client
         .request(HttpMethod.GET, 8888, "localhost", "/posts/" + UUID.randomUUID())
         .send()

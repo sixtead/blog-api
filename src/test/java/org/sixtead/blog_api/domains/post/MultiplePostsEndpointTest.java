@@ -9,7 +9,6 @@ import io.vertx.core.http.HttpMethod;
 import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 import io.vertx.ext.web.client.HttpResponse;
-import io.vertx.ext.web.client.WebClient;
 import io.vertx.junit5.VertxTestContext;
 import java.util.List;
 import org.apache.commons.lang3.RandomStringUtils;
@@ -21,8 +20,6 @@ public class MultiplePostsEndpointTest extends BaseMainVerticleTest {
 
   @Test
   void a00_empty_list(Vertx vertx, VertxTestContext testContext) throws Throwable {
-    client = WebClient.create(vertx);
-
     client
         .request(HttpMethod.GET, 8888, "localhost", "/posts")
         .send()
@@ -39,8 +36,6 @@ public class MultiplePostsEndpointTest extends BaseMainVerticleTest {
 
   @Test
   void a01_all_posts(Vertx vertx, VertxTestContext testContext) throws Throwable {
-    client = WebClient.create(vertx);
-
     Future.all(createPost(), createPost())
         .map(CompositeFuture::<Post>list)
         .compose(
