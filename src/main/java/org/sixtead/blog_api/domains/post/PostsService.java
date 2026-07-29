@@ -13,8 +13,8 @@ import org.sixtead.blog_api.domains.post.models.PostId;
 public interface PostsService {
   String ADDRESS = "posts-service";
 
-  static PostsService create(Vertx vertx) {
-    return new PostsServiceImpl(vertx);
+  static PostsService create(PostsDao postsDao) {
+    return new PostsServiceImpl(postsDao);
   }
 
   static PostsService createProxy(Vertx vertx, String address) {

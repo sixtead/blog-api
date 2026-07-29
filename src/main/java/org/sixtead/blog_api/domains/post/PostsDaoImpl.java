@@ -1,6 +1,7 @@
 package org.sixtead.blog_api.domains.post;
 
 import io.vertx.core.Future;
+import io.vertx.sqlclient.Pool;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -9,9 +10,11 @@ import org.sixtead.blog_api.domains.post.models.Post;
 import org.sixtead.blog_api.domains.post.models.PostId;
 
 public class PostsDaoImpl implements PostsDao {
+  private final Pool pool;
   private final Map<UUID, Post> posts;
 
-  public PostsDaoImpl() {
+  public PostsDaoImpl(Pool pool) {
+    this.pool = pool;
     this.posts = new HashMap<>();
   }
 

@@ -46,7 +46,9 @@ public class MainVerticle extends VerticleBase {
                             Future.all(
                                 vertx.deployVerticle(
                                     WebVerticle::new, new DeploymentOptions().setConfig(config)),
-                                vertx.deployVerticle(new PostsVerticle()))))
+                                vertx.deployVerticle(
+                                    PostsVerticle::new,
+                                    new DeploymentOptions().setConfig(config)))))
         .onSuccess(_ -> logger.info("Application started"))
         .onFailure(err -> logger.error("Application failed to start", err));
   }
