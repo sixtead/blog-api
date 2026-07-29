@@ -3,23 +3,15 @@ package org.sixtead.blog_api.domains.post;
 import io.vertx.core.Future;
 import io.vertx.sqlclient.Pool;
 import io.vertx.sqlclient.Tuple;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.UUID;
 import org.sixtead.blog_api.domains.post.models.Post;
 import org.sixtead.blog_api.domains.post.models.PostId;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 public class PostsDaoImpl implements PostsDao {
-  private final Logger logger = LoggerFactory.getLogger(PostsDaoImpl.class);
   private final Pool pool;
-  private final Map<UUID, Post> posts;
 
   public PostsDaoImpl(Pool pool) {
     this.pool = pool;
-    this.posts = new HashMap<>();
   }
 
   @Override
@@ -38,7 +30,13 @@ public class PostsDaoImpl implements PostsDao {
 
   @Override
   public Future<List<Post>> getAllPosts() {
-    return Future.succeededFuture(posts.values().stream().toList());
+    return pool.query("SELECT id, title, content FROM posts")
+        .execute()
+        .map(
+            rows ->
+                rows.stream()
+                    .map(row -> new Post(row.getUUID(0), row.getString(1), row.getString(2)))
+                    .toList());
   }
 
   @Override
