@@ -2,8 +2,12 @@ package org.sixtead.blog_api.domains.post;
 
 import io.vertx.core.Future;
 import io.vertx.sqlclient.Pool;
+import io.vertx.sqlclient.SqlResult;
 import io.vertx.sqlclient.Tuple;
 import java.util.List;
+import java.util.stream.Collectors;
+import org.sixtead.blog_api.common.expectations.OneRowAffectedExpectation;
+import org.sixtead.blog_api.common.expectations.RowSetZeroOrOneSizeExpectation;
 import org.sixtead.blog_api.domains.post.models.Post;
 import org.sixtead.blog_api.domains.post.models.PostId;
 
@@ -18,44 +22,23 @@ public class PostsDaoImpl implements PostsDao {
   public Future<Post> createPost(Post post) {
     return pool.preparedQuery("INSERT INTO posts(id, title, content) VALUES ($1, $2, $3)")
         .execute(Tuple.of(post.getId(), post.getTitle(), post.getContent()))
-        .compose(
-            rows -> {
-              if (rows.rowCount() == 1) {
-                return Future.succeededFuture(post);
-              } else {
-                return Future.failedFuture(new RuntimeException("Insert failed"));
-              }
-            });
+        .expecting(new OneRowAffectedExpectation())
+        .map(post);
   }
 
   @Override
   public Future<List<Post>> getAllPosts() {
     return pool.query("SELECT id, title, content FROM posts")
+        .collecting(Collectors.mapping(Post.ROW_MAPPER, Collectors.toList()))
         .execute()
-        .map(
-            rows ->
-                rows.stream()
-                    .map(row -> new Post(row.getUUID(0), row.getString(1), row.getString(2)))
-                    .toList());
+        .map(SqlResult::value);
   }
 
   @Override
   public Future<Post> getPost(PostId postId) {
     return pool.preparedQuery("SELECT id, title, content FROM posts WHERE id=$1")
         .execute(Tuple.of(postId.getId()))
-        .compose(
-            rows -> {
-              if (rows.size() > 1) {
-                return Future.failedFuture(new RuntimeException("More than 1 result"));
-              } else {
-                return rows.stream()
-                    .map(
-                        row ->
-                            Future.succeededFuture(
-                                new Post(row.getUUID(0), row.getString(1), row.getString(2))))
-                    .findFirst()
-                    .orElse(Future.succeededFuture());
-              }
-            });
+        .expecting(new RowSetZeroOrOneSizeExpectation<>())
+        .map(rows -> rows.stream().map(Post.ROW_MAPPER).findFirst().orElse(null));
   }
 }
