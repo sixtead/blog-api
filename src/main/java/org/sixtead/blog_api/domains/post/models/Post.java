@@ -22,8 +22,16 @@ public class Post {
     this.content = content;
   }
 
+  public String getContent() {
+    return content;
+  }
+
   public UUID getId() {
     return id;
+  }
+
+  public String getTitle() {
+    return title;
   }
 
   public JsonObject toJson() {
