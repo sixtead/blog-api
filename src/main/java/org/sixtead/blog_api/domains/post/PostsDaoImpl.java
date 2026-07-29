@@ -28,7 +28,7 @@ public class PostsDaoImpl implements PostsDao {
 
   @Override
   public Future<List<Post>> getAllPosts() {
-    return pool.query("SELECT id, title, content FROM posts")
+    return pool.query("SELECT id, title, content FROM posts ORDER BY title")
         .collecting(Collectors.mapping(Post.ROW_MAPPER, Collectors.toList()))
         .execute()
         .map(SqlResult::value);
