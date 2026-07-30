@@ -17,18 +17,35 @@ import org.slf4j.LoggerFactory;
 
 public class MainVerticle extends VerticleBase {
   private final Logger logger = LoggerFactory.getLogger(MainVerticle.class);
+  private final JsonObject overriddenConfig;
+
+  public MainVerticle() {
+    this.overriddenConfig = null;
+  }
+
+  public MainVerticle(JsonObject overriddenConfig) {
+    this.overriddenConfig = overriddenConfig;
+  }
 
   @Override
   public Future<?> start() {
+    var configRetrieverOptions = new ConfigRetrieverOptions();
+
+    var propertiesFileConfigStore =
+        new ConfigStoreOptions()
+            .setType("file")
+            .setFormat("properties")
+            .setConfig(new JsonObject().put("path", "application.properties"));
+
+    configRetrieverOptions.addStore(propertiesFileConfigStore);
+
+    if (overriddenConfig != null) {
+      configRetrieverOptions.addStore(
+          new ConfigStoreOptions().setType("json").setConfig(overriddenConfig));
+    }
+
     var configRetriever =
-        ConfigRetriever.create(
-                vertx,
-                new ConfigRetrieverOptions()
-                    .addStore(
-                        new ConfigStoreOptions()
-                            .setType("file")
-                            .setFormat("properties")
-                            .setConfig(new JsonObject().put("path", "application.properties"))))
+        ConfigRetriever.create(vertx, configRetrieverOptions)
             .setConfigurationProcessor(new ConfigurationValidator());
 
     return configRetriever

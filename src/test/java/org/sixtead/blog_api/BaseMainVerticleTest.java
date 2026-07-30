@@ -1,7 +1,7 @@
 package org.sixtead.blog_api;
 
-import com.github.dockerjava.api.model.PortBinding;
 import io.vertx.core.Vertx;
+import io.vertx.core.json.JsonObject;
 import io.vertx.ext.web.client.WebClient;
 import io.vertx.junit5.VertxExtension;
 import io.vertx.junit5.VertxTestContext;
@@ -26,12 +26,7 @@ public abstract class BaseMainVerticleTest {
             .withDatabaseName("blog-api")
             .withUsername("blog-api-user")
             .withPassword("blog-api-password")
-            .withReuse(true)
-            .withCreateContainerCmdModifier(
-                createContainerCmd ->
-                    createContainerCmd
-                        .getHostConfig()
-                        .withPortBindings(PortBinding.parse("15432:5432")));
+            .withReuse(true);
     CONTAINER.start();
   }
 
@@ -40,7 +35,9 @@ public abstract class BaseMainVerticleTest {
     client = WebClient.create(vertx);
 
     vertx
-        .deployVerticle(new MainVerticle())
+        .deployVerticle(
+            new MainVerticle(
+                new JsonObject().put("pg.connection.port", CONTAINER.getMappedPort(5432))))
         .onComplete(testContext.succeeding(id -> testContext.completeNow()));
   }
 

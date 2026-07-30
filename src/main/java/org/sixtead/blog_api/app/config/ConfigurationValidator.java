@@ -36,10 +36,9 @@ public class ConfigurationValidator implements Function<JsonObject, JsonObject> 
                 case IS_INTEGER -> {
                   var value = config.getValue(property);
                   if (value != null) {
-                    Validate.isInstanceOf(
-                        Number.class, value, "%s must be a number".formatted(property));
-                    Validate.isInstanceOf(
-                        BigInteger.class, value, "%s must be an integer".formatted(property));
+                    Validate.isTrue(
+                        value instanceof Integer || value instanceof BigInteger,
+                        "%s must be an integer".formatted(property));
                   }
                 }
               }
