@@ -8,7 +8,7 @@ import java.util.function.Function;
 
 @DataObject
 public class Post {
-  public static Function<Row, Post> ROW_MAPPER =
+  public static final Function<Row, Post> ROW_MAPPER =
       row -> new Post(row.getUUID("id"), row.getString("title"), row.getString("content"));
   private final String content;
   private final UUID id;
