@@ -59,6 +59,7 @@ public class MainVerticle extends VerticleBase {
                             .setConfig(config)
                             .setThreadingModel(ThreadingModel.WORKER)
                             .setWorkerPoolName("flyway-worker-pool"))
+                    .compose(flywayDeploymentId -> vertx.undeploy(flywayDeploymentId))
                     .compose(
                         _ ->
                             Future.all(
