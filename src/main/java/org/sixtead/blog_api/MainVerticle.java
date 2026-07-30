@@ -57,7 +57,8 @@ public class MainVerticle extends VerticleBase {
                         FlywayVerticle::new,
                         new DeploymentOptions()
                             .setConfig(config)
-                            .setThreadingModel(ThreadingModel.WORKER))
+                            .setThreadingModel(ThreadingModel.WORKER)
+                            .setWorkerPoolName("flyway-worker-pool"))
                     .compose(
                         _ ->
                             Future.all(

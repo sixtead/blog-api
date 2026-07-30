@@ -6,9 +6,12 @@ import io.vertx.pgclient.PgBuilder;
 import io.vertx.pgclient.PgConnectOptions;
 import io.vertx.serviceproxy.ServiceBinder;
 import io.vertx.serviceproxy.ServiceProxyBuilder;
+import io.vertx.sqlclient.Pool;
 import io.vertx.sqlclient.PoolOptions;
 
 public class PostsVerticle extends VerticleBase {
+  private Pool pool;
+
   @Override
   public Future<?> start() throws Exception {
     var connectOptions =
@@ -21,7 +24,7 @@ public class PostsVerticle extends VerticleBase {
 
     var poolOptions = new PoolOptions().setMaxSize(5);
 
-    var pool = PgBuilder.pool().with(poolOptions).connectingTo(connectOptions).using(vertx).build();
+    pool = PgBuilder.pool().with(poolOptions).connectingTo(connectOptions).using(vertx).build();
 
     var postsDao =
         new ServiceProxyBuilder(vertx).setAddress(PostsDao.ADDRESS).build(PostsDao.class);
@@ -35,5 +38,10 @@ public class PostsVerticle extends VerticleBase {
             .setAddress(PostsService.ADDRESS)
             .register(PostsService.class, new PostsServiceImpl(postsDao))
             .completion());
+  }
+
+  @Override
+  public Future<?> stop() throws Exception {
+    return pool.close();
   }
 }

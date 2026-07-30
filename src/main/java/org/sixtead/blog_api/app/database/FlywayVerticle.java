@@ -5,11 +5,10 @@ import io.vertx.core.VerticleBase;
 import org.flywaydb.core.Flyway;
 
 public class FlywayVerticle extends VerticleBase {
+
   @Override
   public Future<?> start() throws Exception {
-    var executor = vertx.createSharedWorkerExecutor("app-starting-worker-pool");
-
-    return executor
+    return vertx
         .executeBlocking(
             () -> {
               var flyway =
