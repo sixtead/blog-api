@@ -2,6 +2,7 @@ package org.sixtead.blog_api.app.rest;
 
 import io.vertx.core.Future;
 import io.vertx.core.VerticleBase;
+import io.vertx.core.http.HttpServer;
 import io.vertx.core.json.JsonObject;
 import io.vertx.ext.web.Router;
 import io.vertx.ext.web.handler.BodyHandler;
@@ -21,11 +22,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class WebVerticle extends VerticleBase {
+  private HttpServer httpServer;
   private final Logger logger = LoggerFactory.getLogger(WebVerticle.class);
 
   @Override
   public Future<?> start() throws Exception {
-    var httpServer = vertx.createHttpServer();
+    httpServer = vertx.createHttpServer();
     var router = Router.router(vertx);
     var port = this.config().getInteger("http.port");
     var schemaRepository =
@@ -61,5 +63,10 @@ public class WebVerticle extends VerticleBase {
         .requestHandler(router)
         .listen(port)
         .onSuccess(http -> logger.info("HTTP server started on port {}", http.actualPort()));
+  }
+
+  @Override
+  public Future<?> stop() throws Exception {
+    return httpServer.close();
   }
 }

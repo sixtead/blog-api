@@ -1,8 +1,6 @@
 package org.sixtead.blog_api.domains.post;
 
 import io.vertx.core.Future;
-import io.vertx.core.Vertx;
-import io.vertx.serviceproxy.ServiceProxyBuilder;
 import java.util.List;
 import java.util.UUID;
 import org.sixtead.blog_api.domains.post.models.CreatePostPayload;
@@ -12,8 +10,8 @@ import org.sixtead.blog_api.domains.post.models.PostId;
 public class PostsServiceImpl implements PostsService {
   private final PostsDao dao;
 
-  public PostsServiceImpl(Vertx vertx) {
-    this.dao = new ServiceProxyBuilder(vertx).setAddress(PostsDao.ADDRESS).build(PostsDao.class);
+  public PostsServiceImpl(PostsDao dao) {
+    this.dao = dao;
   }
 
   @Override
