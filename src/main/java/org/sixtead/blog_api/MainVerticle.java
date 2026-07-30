@@ -20,7 +20,7 @@ public class MainVerticle extends VerticleBase {
   private final JsonObject overriddenConfig;
 
   public MainVerticle() {
-    this.overriddenConfig = null;
+    this(null);
   }
 
   public MainVerticle(JsonObject overriddenConfig) {
